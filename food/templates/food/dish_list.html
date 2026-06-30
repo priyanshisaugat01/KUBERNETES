@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimchi &amp; Co. — Premium Korean Food Delivery</title>
+    <link rel="stylesheet" href="{% static 'food/css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{% url 'dish_list' %}" class="brand">
+                <span class="brand-mark">🍜</span> <span class="brand-text">Kimchi&nbsp;&amp;&nbsp;Co.</span>
+            </a>
+
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input id="dishSearch" type="text" placeholder="Search for kimchi, bulgogi, ramyeon…" autocomplete="off">
+            </div>
+
+            <button class="cart-pill" id="cartButton" type="button">
+                <span class="cart-icon">🛒</span>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="hero-eyebrow">🇰🇷 Seoul's Best — Delivered Fresh</span>
+        <h1 class="title">Authentic Korean <span>Cuisine</span></h1>
+        <p class="hero-sub">
+            Experience the bold, vibrant flavors of Korea. From sizzling grills to comforting stews, 
+            each dish is prepared with care and delivered to your door.
+        </p>
+        <div class="divider"><span></span><div class="bar"></div><span></span></div>
+    </section>
+
+    <main>
+        {% if dishes %}
+        <nav class="filter-bar" id="filterBar">
+            <button class="filter-chip is-active" data-filter="all" type="button">All</button>
+            {% for value, label in categories %}
+            <button class="filter-chip" data-filter="{{ value }}" type="button">{{ label }}</button>
+            {% endfor %}
+        </nav>
+
+        <section class="dish-grid" id="dishGrid">
+            {% for dish in dishes %}
+            <article class="dish-card" data-category="{{ dish.category }}" data-name="{{ dish.name|lower }}">
+                <div class="dish-media">
+                    {% if dish.image %}
+                        <img src="{{ dish.image.url }}" alt="{{ dish.name }}" loading="lazy">
+                    {% elif dish.icon %}
+                        <img src="{% static 'food/img/dishes/' %}{{ dish.icon }}" alt="{{ dish.name }}" loading="lazy" class="illustration">
+                    {% else %}
+                        <div class="placeholder">🍲</div>
+                    {% endif %}
+                    <span class="spice-badge" title="Spice level">{{ dish.spice_icons }}</span>
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h2 class="dish-name">{{ dish.name }}</h2>
+                        <span class="dish-price">${{ dish.price }}</span>
+                    </div>
+                    <p class="dish-desc">{{ dish.description }}</p>
+                    <p class="dish-ingredients">
+                        <b>Ingredients</b>{{ dish.ingredients }}
+                    </p>
+                    <button class="add-btn" data-name="{{ dish.name }}" type="button">
+                        <span>Add to cart</span> <span class="add-plus">+</span>
+                    </button>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+
+        <p class="no-results" id="noResults" hidden>No dishes match your search — try another craving 🍴</p>
+        {% else %}
+        <div class="empty-state">
+            <div class="emoji">🥢</div>
+            <p>No dishes have been added yet. Run <code>python manage.py seed_dishes</code> to load the menu!</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <!-- About Section -->
+                <div class="footer-section">
+                    <div class="footer-brand">🍜 Kimchi & Co.</div>
+                    <p>Bringing authentic Korean flavors to your table. We source the finest ingredients and prepare every dish with tradition and care.</p>
+                    <div class="footer-social">
+                        <div class="social-icon" title="Instagram">📱</div>
+                        <div class="social-icon" title="Facebook">👥</div>
+                        <div class="social-icon" title="Twitter">🐦</div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#">Browse Menu</a>
+                    <a href="#">Track Order</a>
+                    <a href="#">Special Offers</a>
+                    <a href="#">Corporate Catering</a>
+                    <a href="#">Loyalty Program</a>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h4>Get In Touch</h4>
+                    <p>📞 <strong>+1 (555) KIMCHI-1</strong></p>
+                    <p>📧 <strong>hello@kimchiandco.com</strong></p>
+                    <p>📍 <strong>Seoul Square, NYC</strong></p>
+                    <p style="margin-top: 0.8rem; font-size: 0.85rem;">1 Park Plaza<br>New York, NY 10001</p>
+                </div>
+
+                <!-- Hours & Info -->
+                <div class="footer-section">
+                    <h4>Restaurant Hours</h4>
+                    <div class="footer-hours">
+                        <p><strong>Mon – Thu:</strong> 11 AM – 11 PM</p>
+                        <p><strong>Fri – Sat:</strong> 11 AM – 12 AM</p>
+                        <p><strong>Sunday:</strong> 12 PM – 10 PM</p>
+                        <p style="margin-top: 0.8rem; color: var(--gold);"><strong>🚚 Delivery available</strong><br>within 3 miles</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p><strong>Kimchi & Co.</strong> — Premium Korean Food Delivery 🇰🇷</p>
+                <p>© 2026 All Rights Reserved. Made with ❤️ by Seoul Street Kitchen.</p>
+                <p style="margin-top: 0.8rem; color: rgba(255,255,255,0.5);">
+                    <a href="#" style="color: inherit; text-decoration: underline; margin-right: 1rem;">Privacy Policy</a>
+                    <a href="#" style="color: inherit; text-decoration: underline; margin-right: 1rem;">Terms & Conditions</a>
+                    <a href="#" style="color: inherit; text-decoration: underline;">Contact Us</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function () {
+            const grid = document.getElementById('dishGrid');
+            if (!grid) return;
+
+            const cards = Array.from(grid.querySelectorAll('.dish-card'));
+            const searchInput = document.getElementById('dishSearch');
+            const filterBar = document.getElementById('filterBar');
+            const noResults = document.getElementById('noResults');
+            const cartCountEl = document.getElementById('cartCount');
+            const cartButton = document.getElementById('cartButton');
+            const toast = document.getElementById('toast');
+
+            let activeFilter = 'all';
+            let cartCount = 0;
+            let toastTimer = null;
+
+            function applyFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach((card) => {
+                    const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+                    const matchesSearch = !query || card.dataset.name.includes(query);
+                    const visible = matchesCategory && matchesSearch;
+                    card.style.display = visible ? '' : 'none';
+                    if (visible) visibleCount += 1;
+                });
+
+                noResults.hidden = visibleCount !== 0;
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+
+            filterBar.addEventListener('click', (event) => {
+                const chip = event.target.closest('.filter-chip');
+                if (!chip) return;
+                filterBar.querySelectorAll('.filter-chip').forEach((el) => el.classList.remove('is-active'));
+                chip.classList.add('is-active');
+                activeFilter = chip.dataset.filter;
+                applyFilters();
+            });
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+            }
+
+            grid.addEventListener('click', (event) => {
+                const btn = event.target.closest('.add-btn');
+                if (!btn) return;
+                cartCount += 1;
+                cartCountEl.textContent = cartCount;
+                cartButton.classList.add('bump');
+                setTimeout(() => cartButton.classList.remove('bump'), 400);
+                showToast(`✨ ${btn.dataset.name} added to cart!`);
+            });
+
+            cartButton.addEventListener('click', () => {
+                if (cartCount === 0) {
+                    showToast('Your cart is empty — start adding delicious dishes! 🍜');
+                } else {
+                    showToast(`🛒 ${cartCount} item(s) ready — checkout coming soon!`);
+                }
+            });
+
+            // Social icons interactivity
+            document.querySelectorAll('.social-icon').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    showToast('Thanks for your interest! Follow us soon. 📱');
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>

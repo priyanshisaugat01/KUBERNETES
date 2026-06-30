@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+
+# Environment
+.env
+*.env
+
+# VS Code
+.vscode/
+
+# Docker
+*.pid
+*.seed
+*.bak
+*.swp
+
+# Byte-compiled / cache
+*.egg-info/
+.eggs/
+*.egg
+
+# Unit test / coverage reports
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+
+# Migrations (optional, if you don’t want to track auto-generated ones)
+*/migrations/__pycache__/
+*/migrations/*.pyc
+*/migrations/*.pyo
